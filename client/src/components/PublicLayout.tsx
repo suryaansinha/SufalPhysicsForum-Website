@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight, Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 import type { InstitutePublic } from '../types';
 import { fetchInstitutePublicProfile } from '../lib/api';
+import { DEFAULT_YOUTUBE_CHANNEL_URL, SiteContext } from '../lib/site';
 
 interface PublicLayoutProps {
   children: React.ReactNode;
@@ -68,7 +69,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                 Blog
               </Link>
               <a
-                href={institute?.youtubeUrl || 'https://www.youtube.com/@SufalPhysicsForum'}
+                href={institute?.youtubeUrl || DEFAULT_YOUTUBE_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit our YouTube Channel"
@@ -123,7 +124,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                 Blog
               </Link>
               <a
-                href={institute?.youtubeUrl || 'https://www.youtube.com/@SufalPhysicsForum'}
+                href={institute?.youtubeUrl || DEFAULT_YOUTUBE_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}
@@ -144,7 +145,11 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <SiteContext.Provider value={{ youtubeUrl: institute?.youtubeUrl || DEFAULT_YOUTUBE_CHANNEL_URL }}>
+          {children}
+        </SiteContext.Provider>
+      </main>
 
       <footer className="bg-slate-900/40 backdrop-blur-xl border-t border-slate-700/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
