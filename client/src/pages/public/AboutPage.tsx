@@ -74,6 +74,31 @@ export default function AboutPage() {
           </div>
         </section>
       )}
+
+      <div className="px-4 pt-8 pb-16 text-center sm:px-6 lg:px-8">
+        <a
+          href="https://www.youtube.com/@SufalPhysicsForum/videos"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-xl bg-[#FF0000] px-6 py-3 text-base font-medium text-white shadow-lg shadow-red-500/20 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-[#CC0000] hover:shadow-red-500/30"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0" />
+            <path d="m10 15 5-3-5-3z" />
+          </svg>
+          Watch Latest Videos
+        </a>
+      </div>
     </div>
   );
 }
