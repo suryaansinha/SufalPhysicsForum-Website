@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Youtube } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import FeaturesBento from '../../components/landing/FeaturesBento';
 import StatsStrip from '../../components/landing/StatsStrip';
 import Testimonials from '../../components/landing/Testimonials';
@@ -69,7 +69,20 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-base font-medium text-white bg-[#FF0000] rounded-xl hover:bg-[#CC0000] transition-all duration-300 ease-in-out hover:-translate-y-1"
                 >
-                  <Youtube className="w-5 h-5" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0" />
+                    <path d="m10 15 5-3-5-3z" />
+                  </svg>
                   YouTube Channel
                 </a>
               </div>
