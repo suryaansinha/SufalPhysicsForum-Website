@@ -153,8 +153,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
               <h3 className="text-lg font-semibold text-slate-100">{institute?.name || 'SufalPhysicsForum'}</h3>
               <div className="flex flex-col space-y-4 mt-4">
                 <p className="text-sm text-slate-400">
-                  {institute?.aboutDescription?.slice(0, 150) || 'Excellence in Physics Education'}
-                  {institute?.aboutDescription && institute.aboutDescription.length > 150 ? '...' : ''}
+                  Sufal Kumar Physics Sir
                 </p>
                 <div className="flex items-start gap-3 text-sm text-slate-400">
                   <MapPin size={18} className="shrink-0 mt-0.5" />
