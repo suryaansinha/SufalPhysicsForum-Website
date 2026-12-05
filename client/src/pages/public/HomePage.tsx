@@ -1,14 +1,18 @@
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Youtube } from 'lucide-react';
 import FeaturesBento from '../../components/landing/FeaturesBento';
 import StatsStrip from '../../components/landing/StatsStrip';
 import Testimonials from '../../components/landing/Testimonials';
 import HeroAnimatedGradient from '../../components/landing/HeroAnimatedGradient';
 import CtaPixelCanvas from '../../components/landing/CtaPixelCanvas';
+import { DEFAULT_YOUTUBE_CHANNEL_URL, SiteContext } from '../../lib/site';
 
 const HERO_OVERLAY_OPACITY = 0.2;
 
 export default function HomePage() {
+  const site = useContext(SiteContext);
+
   return (
     <div className="bg-transparent">
       <section className="relative z-0 isolate overflow-hidden">
@@ -43,20 +47,31 @@ export default function HomePage() {
                 Join India&apos;s most trusted physics learning platform. Live classes, structured study materials,
                 and personalized attention to help you excel in JEE, NEET, and board exams.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-slate-950 bg-yellow-400 rounded-xl hover:bg-yellow-300 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-500/20"
+              <div className="mt-8 inline-flex flex-col gap-4">
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-slate-950 bg-yellow-400 rounded-xl hover:bg-yellow-300 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-500/20"
+                  >
+                    Learn More
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Link>
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-yellow-300 bg-blue-600/20 backdrop-blur-xl border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/20"
+                  >
+                    Student Login
+                  </Link>
+                </div>
+                <a
+                  href={site?.youtubeUrl || DEFAULT_YOUTUBE_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-base font-medium text-white bg-[#FF0000] rounded-xl hover:bg-[#CC0000] transition-all duration-300 ease-in-out hover:-translate-y-1"
                 >
-                  Learn More
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-                <Link
-                  to="/login"
-                  className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-yellow-300 bg-blue-600/20 backdrop-blur-xl border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/20"
-                >
-                  Student Login
-                </Link>
+                  <Youtube className="w-5 h-5" />
+                  YouTube Channel
+                </a>
               </div>
             </div>
             <div className="relative">
