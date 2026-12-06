@@ -286,7 +286,7 @@ export default function Settings() {
                     value={form.youtubeUrl}
                     onChange={(e) => handleFieldChange('youtubeUrl', e.target.value)}
                     className={`${inputClass} pl-9`}
-                    placeholder="https://youtube.com/@sufalphysics"
+                    placeholder="https://youtube.com/@sufalphysicsforum"
                   />
                 </div>
               </div>
