@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Star, Quote } from 'lucide-react';
+import { Star, Quote, Image as ImageIcon } from 'lucide-react';
 import type { InstitutePublic, Testimonial } from '../../types';
 import { fetchInstitutePublicProfile } from '../../lib/api';
 
+const ABOUT_IMAGE_URL = '';
 const INSTITUTE_SLUG = 'sufal-physics-forum';
 
 export default function AboutPage() {
@@ -36,13 +37,51 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h1 className="text-4xl font-bold text-slate-100 mb-6">About {institute?.name}</h1>
             <div className="prose prose-lg mx-auto">
-              {institute?.aboutDescription ? (
-                <p className="text-slate-400 leading-relaxed whitespace-pre-wrap">
-                  {institute.aboutDescription}
-                </p>
-              ) : (
-                <p className="text-slate-400 leading-relaxed">No about description available yet.</p>
-              )}
+              <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12">
+                <div className="lg:basis-[68%]">
+                  <div className="!text-left text-slate-400 leading-relaxed whitespace-pre-wrap">
+                    {institute?.aboutDescription ? (
+                      <p className="text-slate-400 leading-relaxed whitespace-pre-wrap">{institute.aboutDescription}</p>
+                    ) : (
+                      <p className="text-slate-400 leading-relaxed">No about description available yet.</p>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-8 lg:mt-0 lg:basis-[32%]">
+                  <div className="hidden lg:block sticky top-[100px]">
+                    {ABOUT_IMAGE_URL ? (
+                      <img
+                        src={ABOUT_IMAGE_URL}
+                        alt="About SufalPhysicsForum"
+                        className="w-full aspect-[4/5] rounded-2xl object-cover bg-slate-800/40 border border-slate-700/50"
+                      />
+                    ) : (
+                      <div className="aspect-[4/5] w-full rounded-2xl bg-slate-800/40 border border-slate-700/50 flex items-center justify-center">
+                        <div className="text-center">
+                          <ImageIcon className="w-12 h-12 text-slate-500/60 mx-auto mb-2" />
+                          <p className="text-sm text-slate-500/60">Image coming soon</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="lg:hidden">
+                    {ABOUT_IMAGE_URL ? (
+                      <img
+                        src={ABOUT_IMAGE_URL}
+                        alt="About SufalPhysicsForum"
+                        className="w-full max-w-[280px] aspect-[4/5] rounded-2xl object-cover bg-slate-800/40 border border-slate-700/50 mx-auto"
+                      />
+                    ) : (
+                      <div className="aspect-[4/5] w-full max-w-[280px] rounded-2xl bg-slate-800/40 border border-slate-700/50 flex items-center justify-center">
+                        <div className="text-center">
+                          <ImageIcon className="w-12 h-12 text-slate-500/60 mx-auto mb-2" />
+                          <p className="text-sm text-slate-500/60">Image coming soon</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
