@@ -164,6 +164,13 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                   <MapPin size={18} className="shrink-0 mt-0.5" />
                   <span>New Delhi, India</span>
                 </div>
+                <a
+                  href="mailto:support@sufalphysicsforum.org.in"
+                  className="flex items-start gap-3 text-sm text-slate-400 hover:text-yellow-500 transition-colors duration-200"
+                >
+                  <Mail size={18} className="shrink-0 mt-0.5" />
+                  <span className="break-all">support@sufalphysicsforum.org.in</span>
+                </a>
               </div>
               {institute?.youtubeUrl && (
                 <a
